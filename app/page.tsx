@@ -13,8 +13,10 @@ function formatMoney(n: number): string {
 
 function ValuationTicker() {
   const [valuation, setValuation] = useState(TRILLION)
+  const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
+    setMounted(true)
     const interval = setInterval(() => {
       setValuation(v => v + Math.floor(Math.random() * 1_000_000_000))
     }, 100)
@@ -24,8 +26,8 @@ function ValuationTicker() {
   return (
     <div className="text-center">
       <p className="text-sm text-violet-400 uppercase tracking-widest mb-2">Live Valuation</p>
-      <p className="text-5xl md:text-7xl font-bold text-gradient animate-pulse-slow">
-        {formatMoney(valuation)}
+      <p className="text-5xl md:text-7xl font-bold text-gradient animate-pulse-slow" suppressHydrationWarning>
+        {mounted ? formatMoney(valuation) : '$1.000T'}
       </p>
     </div>
   )
